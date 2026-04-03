@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        .hero {
+            height: 80vh;
+            width: 100%;
+            background-image: url('https://i.pinimg.com/1200x/b8/e4/0b/b8e40b37cedd05d92f3675a003f1445b.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #0b5612;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-size: 4vw;
+            max-width: 600px;
+        }
+
+        .cart_hidden {
+            position: fixed;
+            top: 0;
+            right: -25vw;
+            width: 20vw;
+            height: 100%;
+            background: white;
+            transition: 0.5s;
+            z-index: 2000;
+            padding: 2vw;
+            overflow-y: auto;
+        }
+
+        .cart_open {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 20vw;
+            height: 100%;
+            background: white;
+            transition: 0.5s;
+            z-index: 2000;
+            padding: 2vw;
+            overflow-y: auto;
+        }
+
+        body {
+            margin: 0;
+            background-size: cover;
+            background-position: center;
+            padding: 0;
+            background-image: url('https://i.pinimg.com/1200x/ca/d4/4e/cad44e5241fe8c9eae18d5e2d613810a.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            align-items: center;
+            padding: 0 8vw 0 0;
+            background-color: rgb(222, 240, 223);
+            height: 80px;
+            z-index: 1000;
+        }
+
+        .heart_two {
+            position: static !important;
+            margin-right: 1vw;
+            background: rgb(245, 248, 245);
+            border: 0.15vw solid rgb(255, 62, 94);
+            border-radius: 50%;
+            width: 2.5vw;
+            height: 2.5vw;
+            cursor: pointer;
+            font-size: 1.2vw;
+            color: #999;
+            transition: 0.3s;
+            z-index: 5;
+        }
+
+        .heart_two:hover {
+            transform: scale(1.2);
+            color: #ff4186;
+            background: white;
+        }
+
+        .name {
+            font-size: 2vw;
+            background-color: #7ea479;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 12vw;
+            box-sizing: border-box;
+        }
+
+        nav a {
+            margin: 0 1vw;
+            font-size: 1.5vw;
+            transition: 0.3s;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 2vw;
+        }
+
+        nav a:hover {
+            color: #ff3f83;
+        }
+
+        .btn {
+            padding: 0.8vw 2.5vw;
+            border: none;
+            font-size: 1.6vw;
+            background-color: #95b690;
+            cursor: pointer;
+        }
+
+        .cart_class {
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        .container {
+            max-width: 100vw;
+            margin: 2vw auto;
+            padding: 0 1vw;
+        }
+
+        .catalog_class {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2vw;
+            justify-content: center;
+        }
+
+        .card {
+            position: relative;
+            border: 0.1vw solid #7ea479;
+            text-align: center;
+            width: 19vw;
+            box-sizing: border-box;
+            background-color: rgb(245, 248, 245);
+            padding: 1.6vw;
+            border-radius: 1vw;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .buy_btn:hover {
+            transform: scale(1.1);
+            background-color: #ff3f83;
+        }
+
+        .card img {
+            width: 100%;
+            height: 15vw;
+            object-fit: cover;
+            border-radius: 0.8vw;
+        }
+
+        .buy_btn {
+            width: 100%;
+            cursor: pointer;
+            margin-top: 1vw;
+            border-radius: 0.5vw;
+            background: #7ea479;
+            color: white;
+            border: none;
+            padding: 0.8vw;
+            font-size: 1.4vw;
+            transition: 0.3s;
+        }
+
+        .buy {
+            color: green;
+            cursor: pointer;
+        }
+
+        h3 {
+            color: #0b5612;
+            font-size: 1.4vw;
+        }
+
+        p {
+            font-size: 1.1vw;
+            color: green;
+        }
+
+        .current_price {
+            color: #ff4186;
+            font-size: 1.5vw;
+            font-weight: bold;
+        }
+
+        .old_price {
+            color: #999;
+            font-size: 1vw;
+            text-decoration: line-through;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 2vw;
+            padding-top: 2vw;
+        }
+
+        .filters button {
+            padding: 0.7vw 1.6vw;
+            border-radius: 2vw;
+            font-size: 1.2vw;
+            transition: 0.3s;
+            border: 0.1vw solid #7ea479;
+            background: white;
+            cursor: pointer;
+        }
+
+        .heart {
+            position: absolute;
+            top: 1vw;
+            left: 1vw;
+            background: rgb(245, 248, 245);
+            border: 0.15vw solid rgb(255, 62, 94);
+            border-radius: 50%;
+            width: 2.5vw;
+            height: 2.5vw;
+            cursor: pointer;
+            font-size: 1.2vw;
+            color: #999;
+            transition: 0.3s;
+            z-index: 5;
+        }
+
+        .heart:hover {
+            transform: scale(1.2);
+            color: #ff4186;
+            background: white;
+        }
+
+        .filters button:hover {
+            transform: scale(1.2);
+            background-color: #ff4186;
+            color: white;
+            border: none;
+        }
+
+        .delete {
+            color: rgb(255, 45, 108);
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .about_us {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 80px 10%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .future {
+            font-size: 1.2vw;
+            color: #333;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cont_cart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2vw;
+            padding: 3px;
+        }
+
+        .totalcrt {
+            font-size: 0.9vw;
+            color: #555;
+        }
+
+        .image_cart {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            float: left;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .wishlist_hidden {
+            position: fixed;
+            top: 0;
+            left: -25vw;
+            width: 20vw;
+            height: 100%;
+            background: white;
+            transition: 0.5s;
+            z-index: 2000;
+            padding: 2vw;
+            overflow-y: auto;
+        }
+
+        .eco-shop {
+            color: #0b5612;
+            font-size: 3vw;
+        }
+
+        .wishlist_open {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20vw;
+            height: 100%;
+            background: white;
+            transition: 0.5s;
+            z-index: 2000;
+            padding: 2vw;
+            overflow-y: auto;
+        }
+
+        .cont_cart button {
+            cursor: pointer;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="name">Eco-shop</div>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#catalog_section">Каталог</a>
+            <a href="#about_section">О нас</a>
+        </nav>
+        <button class="heart_two" onclick="open_wish()">❤︎</button>
+        <button class="btn" id="open_cart_btn">🛒Корзина</button>
+    </header>
+    <section id="home" class="hero">
+        <div class="hero_content">
+            <h1>Эко-товары для уютного дома</h1>
+            <p>Защити природу, выбирая натуральное</p>
+        </div>
+    </section>
+
+    <div id="catalog_section">
+        <div class="filters">
+            <button class="all" onclick="outputProducts('all')">Все</button>
+            <button class="kitchen" onclick="outputProducts('kitchen')">Кухня</button>
+            <button class="care" onclick="outputProducts('care')">Уход</button>
+            <button class="home" onclick="outputProducts('home')">Дом</button>
+        </div>
+        <div class="container">
+            <div id="catalog" class="catalog_class"></div>
+        </div>
+    </div>
+    </div>
+
+    <section id="about_section" class="about_us">
+        <h2 class="eco-shop">О нашем Eco-shop</h2>
+        <p class="future">
+            Этот магазин для тех, кто заботится о будущем нашей планеты.
+            У нас продаются только проверенные товары из натуральных материалов. Выбирая нас, вы делаете
+            шаг к экологичному и осознанному потреблению.
+        </p>
+    </section>
+
+
+    <script>
+        const products = [
+            { id: 1, name: "Восковые салфетки", price: 2500, oldPrice: 3500, category: "kitchen", img: "https://thyme-cook.ru/wp-content/uploads/2022/12/Bee-s-mama-3-1024x1024.jpg" },
+            { id: 2, name: "Джут-губка", price: 800, oldPrice: 1200, category: "kitchen", img: "https://ir.ozone.ru/s3/multimedia-1-j/7216912819.jpg" },
+            { id: 3, name: "Люффа-мочалка", price: 1500, oldPrice: 2200, category: "care", img: "https://ir.ozone.ru/s3/multimedia-m/6713192002.jpg" },
+            { id: 4, name: "Глиняная маска", price: 3200, oldPrice: 4500, category: "care", img: "https://ir.ozone.ru/s3/multimedia-1-4/7042677556.jpg" },
+            { id: 5, name: "Эко-диффузор", price: 5500, oldPrice: 7500, category: "home", img: "https://ir.ozone.ru/s3/multimedia-v/6541864939.jpg" },
+            { id: 6, name: "Твердый шампунь", price: 2800, oldPrice: 4000, category: "care", img: "https://main-cdn.sbermegamarket.ru/big2/hlr-system/792/014/856/412/17/600023486421b3.png" },
+            { id: 7, name: "Соль для ванн", price: 1800, oldPrice: 2500, category: "care", img: "https://ir.ozone.ru/s3/multimedia-s/6371653084.jpg" },
+            { id: 8, name: "Метал-трубочки", price: 1200, oldPrice: 2000, category: "kitchen", img: "https://avatars.mds.yandex.net/i?id=28af3d6954be7f135b5eed8252db2e72eb6eb364-5248728-images-thumbs&n=13" },
+            { id: 9, name: "Шоппер", price: 2500, oldPrice: 3800, category: "home", img: "https://sun9-87.userapi.com/impf/c856016/v856016359/a236/ZvgAyR_I3sA.jpg?size=604x604&quality=96&sign=2ef2ef23abe28e866b424c219281ebfb&type=album" },
+            { id: 10, name: "Арома-масло", price: 3500, oldPrice: 5000, category: "home", img: "https://basket-10.wbbasket.ru/vol1390/part139014/139014352/images/big/1.webp" },
+            { id: 11, name: "Эко-кружка", price: 4500, oldPrice: 6000, category: "kitchen", img: "https://img.joomcdn.net/217c17da7cb952efff0cec23b907a8595a773bef_original.jpeg" },
+            { id: 12, name: "Керамика-ваза", price: 8500, oldPrice: 11000, category: "home", img: "https://avatars.mds.yandex.net/get-mpic/16876394/2a000001983192e063b262233c3ee02f49c1/orig" },
+        ];
+
+        function outputProducts(filter) {
+            const catalog = document.getElementById('catalog');
+            catalog.innerHTML = "";
+
+            if (!filter) {
+                filter = 'all';
+            }
+
+            let filteredProducts = [];
+
+            for (let i = 0; i < products.length; i++) {
+                if (filter === 'all' || products[i].category === filter) {
+                    filteredProducts.push(products[i]);
+                }
+            }
+
+            for (let j = 0; j < filteredProducts.length; j++) {
+                const product = filteredProducts[j];
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                card.innerHTML = `
+            <button class="heart" onclick="add_to_wish(${product.id})">❤</button>
+            <img src="${product.img}">
+                <h3>${product.name}</h3>
+                <div class="current_price">${product.price} тг.</div>
+                <div class="old_price">${product.oldPrice} тг.</div>
+                <button class="buy_btn" onclick="add_to_crt(${product.id})">В корзину</button>`;
+                catalog.appendChild(card);
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart').className = "cart_open";
+        }
+
+        function closeCart() {
+            document.getElementById('cart').className = "cart_hidden";
+        }
+
+        function open_wish() {
+            document.getElementById('wishlist').className = "wishlist_open";
+        }
+
+        function close_wish() {
+            document.getElementById('wishlist').className = "wishlist_hidden";
+        }
+
+        let wish = []
+        let crt = [];
+
+        function update() {
+            const cartContent = document.getElementById('cart_content');
+            const totalPrice = document.getElementById('total_price');
+
+            cartContent.innerHTML = "";
+            let total = 0;
+
+            if (crt.length === 0) {
+                cartContent.innerHTML = "Пусто";
+                totalPrice.innerText = "0";
+            }
+
+            for (let i = 0; i < crt.length; i++) {
+                let total_crt = crt[i].price * crt[i].count;
+                total = total + total_crt;
+
+                cartContent.innerHTML += `
+                <div class="cart_class">
+                    <img src="${crt[i].img}" class="image_cart">
+
+                        <div><b>${crt[i].name}</b></div>
+                            <div class="cont_cart">
+                                <button onclick="decrease(${i})">−</button>
+                                <span>${crt[i].count}</span>
+                                <button onclick="increase(${i})">+</button>
+                                <span>${crt[i].price} тг.</span>
+                                <button onclick="remove_full(${i})" class="delete">❌</button>
+                            </div>
+                        <div class="totalcrt">Итого: ${total_crt} тг.</div>
+                </div>`;
+            }
+            totalPrice.innerText = total;
+        }
+        function update_wish() {
+            const wishContent = document.getElementById('wishlist_content');
+
+            wishContent.innerHTML = "";
+            let total = 0;
+
+            if (wish.length === 0) {
+                wishContent.innerHTML = "Пусто";
+            }
+
+            for (let i = 0; i < wish.length; i++) {
+                wishContent.innerHTML += `
+        <div class="cart_class">
+            <img src="${wish[i].img}" class="image_cart">
+            <b>${wish[i].name}</b>
+            <div class="cont_cart">
+                <span>${wish[i].price} тг.</span>
+                <button onclick="add_to_crt(${wish[i].id})" class="buy">Купить</button>
+                <button onclick="remove_from_wish(${i})" class="delete">Удалить</button>
+            </div>
+        </div>`;
+            }
+
+        }
+
+        function add_to_crt(product_id) {
+            let found = false;
+
+            for (let i = 0; i < crt.length; i++) {
+                if (crt[i].id === product_id) {
+                    crt[i].count = crt[i].count + 1;
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                for (let j = 0; j < products.length; j++) {
+                    if (products[j].id === product_id) {
+                        let productCopy = {
+                            id: products[j].id,
+                            name: products[j].name,
+                            price: products[j].price,
+                            img: products[j].img,
+                            count: 1
+                        };
+                        crt.push(productCopy);
+                        break;
+                    }
+                }
+            }
+
+            update();
+            openCart();
+            saveToStorage()
+        }
+        function add_to_wish(product_id) {
+            let found = false;
+
+            for (let i = 0; i < wish.length; i++) {
+                if (wish[i].id === product_id) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                for (let j = 0; j < products.length; j++) {
+                    if (products[j].id === product_id) {
+                        wish.push(products[j]);
+                        break;
+                    }
+                }
+            }
+
+            update_wish();
+            open_wish();
+            saveWishToStorage();
+        }
+
+
+        function remove_from_crt(i) {
+            if (crt[i].count > 1) {
+                crt[i].count = crt[i].count - 1;
+            } else {
+                let newCrt = [];
+                for (let j = 0; j < crt.length; j++) {
+                    if (j !== i) {
+                        newCrt.push(crt[j]);
+                    }
+                }
+                crt = newCrt;
+            }
+            update();
+            saveToStorage()
+        }
+        function remove_full(i) {
+            let newCrt = [];
+            for (let j = 0; j < crt.length; j++) {
+                if (j !== i) {
+                    newCrt.push(crt[j]);
+                }
+            }
+            crt = newCrt;
+            update();
+            saveToStorage();
+        }
+        function remove_from_wish(i) {
+            let newWish = [];
+            for (let j = 0; j < wish.length; j++) {
+                if (j !== i) {
+                    newWish.push(wish[j]);
+                }
+            }
+            wish = newWish;
+            update_wish();
+            saveWishToStorage();
+        }
+        function increase(i) {
+            crt[i].count = crt[i].count + 1;
+            update();
+            saveToStorage();
+        }
+
+        function decrease(i) {
+            if (crt[i].count > 1) {
+                crt[i].count = crt[i].count - 1;
+            } else {
+                remove_from_crt(i);
+                return;
+            }
+            update();
+            saveToStorage();
+        }
+        window.onload = function () {
+            let savedCart = localStorage.getItem('my_cart');
+            if (savedCart) {
+                crt = JSON.parse(savedCart);
+                update();
+            }
+            let savedWish = localStorage.getItem('my_wish');
+            if (savedWish) {
+                wish = JSON.parse(savedWish);
+                update_wish();
+            }
+            document.getElementsByClassName('all')[0].onclick = function () { outputProducts('all'); };
+            document.getElementById('close_wishlist_btn').onclick = close_wish;
+            document.getElementsByClassName('kitchen')[0].onclick = function () { outputProducts('kitchen'); };
+            document.getElementsByClassName('care')[0].onclick = function () { outputProducts('care'); };
+            document.getElementsByClassName('home')[0].onclick = function () { outputProducts('home'); };
+
+            document.getElementById('open_cart_btn').onclick = openCart;
+            document.getElementById('close_cart_btn').onclick = closeCart;
+
+            outputProducts();
+        };
+        function saveToStorage() {
+            localStorage.setItem('my_cart', JSON.stringify(crt));
+        }
+        function saveWishToStorage() {
+            localStorage.setItem('my_wish', JSON.stringify(wish));
+        }
+        function openOrder() {
+            if (crt.length === 0) {
+                alert("Ваша корзина пуста!");
+                return;
+            }
+            alert("Заказ оформлен! Сумма: " + document.getElementById('total_price').innerText + " тг.");
+            crt = [];
+            update();
+            saveToStorage();
+            closeCart();
+        }
+    </script>
+
+    <div id="cart" class="cart_hidden">
+        <h3>Ваши покупки</h3>
+        <div id="cart_content">Пусто</div>
+        <hr>
+        <div>Итого: <span id="total_price">0</span> тг.</div>
+        <button class="buy_btn" id="checkout_btn" onclick="openOrder()">Оформить заказ</button>
+        <button id="close_cart_btn" class="buy_btn">Закрыть</button>
+    </div>
+    <div id="wishlist" class="wishlist_hidden">
+        <h3 style="color: #ff4186;">Избранное</h3>
+        <div id="wishlist_content">Пусто</div>
+        <hr>
+        <button id="close_wishlist_btn" class="buy_btn" style="background: #ff4186;">Закрыть</button>
+    </div>
+</body>
+
+</html>
